@@ -9,7 +9,7 @@ Stax is a card inventory and P&L tracker. The core job: show a collector whether
 
 **Companion to:** Card EV calculator (private tool, separate identity — do not share visual language)
 
-**Hosting:** GitHub Pages, `/tracker/` in existing repo  
+**Hosting:** GitHub Pages, own repo (`hobbydesk`), served at usehobbydesk.com  
 **Backend:** Supabase (project ID: `jporxlodndnxmmsazgol`)  
 **Stack:** Static PWA, plain HTML/CSS/JS, Supabase JS SDK via CDN
 

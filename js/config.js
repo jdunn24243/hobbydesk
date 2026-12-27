@@ -2,7 +2,7 @@
 //
 // Both values are PUBLIC by design: they identify the project and let the
 // browser ask Supabase questions. What a signed-in user can actually see is
-// controlled by row-level security in the database (see /tracker/db/).
+// controlled by row-level security in the database (see /db/).
 //
 // NEVER put the secret / service_role key in this file or anywhere else
 // in this repository.
