@@ -48,12 +48,6 @@ export function popTo(id) {
   history.go(-steps);
 }
 
-/** Close every screen and show the dashboard (used on sign-out). */
-export function resetNav() {
-  stack.length = 0;
-  applyStack();
-}
-
 export function initNav() {
   // So the very first history entry has a known depth.
   history.replaceState({ depth: 0 }, '');
