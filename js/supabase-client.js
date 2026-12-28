@@ -2,6 +2,7 @@
 // The library version is pinned on purpose so a future release can't change
 // behavior underneath us. Bump it deliberately and test.
 
+import './email-link.js'; // must stay first: reads the link before the client does
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/+esm';
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './config.js';
 

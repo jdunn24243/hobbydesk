@@ -1,22 +1,61 @@
-// Authentication: sign in, sign out, and watching the session.
+// Authentication: accounts, passwords, and watching the session.
 
 import { supabase } from './supabase-client.js';
 
-/**
- * Sign in with email and password.
- * @returns {Promise<{ error: string | null }>} a message safe to show the user
- */
+// Where the links in confirmation and reset emails bring people back to.
+// Supabase only honors it if it matches the project's Redirect URLs list.
+const appUrl = () => window.location.origin + window.location.pathname;
+
+// Turn a Supabase error into a message that is safe and useful to show.
+function message(error, fallback) {
+  switch (error.code) {
+    case 'invalid_credentials':
+      return 'Email or password is incorrect.';
+    case 'email_not_confirmed':
+      return 'Confirm your email first. Check your inbox for the link.';
+    case 'signup_disabled':
+      return "New accounts aren't open yet.";
+    case 'weak_password':
+      return 'Choose a stronger password.';
+    case 'same_password':
+      return 'Use a password different from your old one.';
+    case 'email_address_invalid':
+    case 'validation_failed':
+      return 'Check that your email address is correct.';
+    case 'over_email_send_rate_limit':
+    case 'over_request_rate_limit':
+      return 'Too many tries. Wait a few minutes and try again.';
+    default:
+      console.error('Auth request failed:', error);
+      return fallback;
+  }
+}
+
+const result = (error, fallback) => ({ error: error ? message(error, fallback) : null });
+
+/** Each function resolves to { error }, where error is null on success. */
 export async function signIn(email, password) {
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (!error) return { error: null };
+  return result(error, "Couldn't sign in. Check your connection and try again.");
+}
 
-  // Supabase reports bad credentials with a 400. Anything else is a
-  // network or server problem, so don't blame the password.
-  if (error.status === 400) {
-    return { error: 'Email or password is incorrect.' };
-  }
-  console.error('Sign-in failed:', error);
-  return { error: "Couldn't sign in. Check your connection and try again." };
+export async function signUp(email, password) {
+  const { error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: { emailRedirectTo: appUrl() },
+  });
+  return result(error, "Couldn't create the account. Try again.");
+}
+
+export async function sendPasswordReset(email) {
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: appUrl() });
+  return result(error, "Couldn't send the email. Try again.");
+}
+
+export async function updatePassword(password) {
+  const { error } = await supabase.auth.updateUser({ password });
+  return result(error, "Couldn't save the password. Try again.");
 }
 
 export async function signOut() {

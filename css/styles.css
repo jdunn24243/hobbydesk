@@ -539,6 +539,25 @@ body.is-signed-in #screen-login { display: none; }
   cursor: default;
 }
 
+.auth-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+.auth-note {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--ink2);
+  overflow-wrap: anywhere;
+}
+.auth-links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+.login-form [hidden] { display: none; }
+
 .login-footer {
   margin-top: auto;
   padding: 20px var(--screen-pad) calc(env(safe-area-inset-bottom, 0px) + 20px);

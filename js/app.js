@@ -1,12 +1,9 @@
-// Entry point: wires the login form, session handling and navigation together.
+// Entry point: wires the signed-out screen, session handling and navigation together.
 
-import { initNav, resetNav } from './nav.js';
+import { initNav } from './nav.js';
+import { initAuthScreen, showMode, isShowing } from './auth-screen.js';
+import { linkFailed, isRecovering, finishRecovery } from './email-link.js';
 
-const form = document.getElementById('login-form');
-const emailInput = document.getElementById('login-email');
-const passwordInput = document.getElementById('login-password');
-const errorEl = document.getElementById('login-error');
-const submitBtn = document.getElementById('login-submit');
 const signOutBtn = document.getElementById('sign-out-btn');
 
 function setSignedIn(isSignedIn) {
@@ -38,51 +35,58 @@ try {
 } catch (err) {
   console.error('Could not load the app scripts:', err);
   setSignedIn(false);
-  errorEl.textContent = "Couldn't load. Check your connection and refresh.";
-  submitBtn.disabled = true;
+  showMode('signin', { error: "Couldn't load. Check your connection and refresh." });
+  document.getElementById('auth-submit').disabled = true;
+  auth = undefined;
 }
 
 if (auth) {
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    errorEl.textContent = '';
-
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
-    if (!email || !password) {
-      errorEl.textContent = 'Enter your email and password.';
-      return;
-    }
-
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Signing in…';
-
-    const { error } = await auth.signIn(email, password);
-
-    submitBtn.disabled = false;
-    submitBtn.textContent = 'Sign in';
-
-    if (error) {
-      errorEl.textContent = error;
-      return;
-    }
-    // Success: watchSession below fires and swaps the login screen out.
-    passwordInput.value = '';
-  });
-
-  signOutBtn.addEventListener('click', auth.signOut);
-
   // Supabase can re-announce the same session (token refresh, tab refocus),
   // so only reload the dashboard when the signed-in user actually changes.
   let loadedForUser = null;
-  auth.watchSession((session) => {
-    setSignedIn(Boolean(session));
-    if (!session) {
-      loadedForUser = null;
-      resetNav();
-    } else if (session.user.id !== loadedForUser) {
-      loadedForUser = session.user.id;
-      dashboard.refreshDashboard();
+
+  function handleSession(session) {
+    if (session && isRecovering()) {
+      // A reset link signs the person in; hold them here until they pick a password.
+      setSignedIn(false);
+      // Don't redraw on repeat events; it would wipe what's being typed.
+      if (!isShowing('newPassword')) showMode('newPassword');
+    } else if (session) {
+      setSignedIn(true);
+      if (session.user.id !== loadedForUser) {
+        loadedForUser = session.user.id;
+        dashboard.refreshDashboard();
+      }
+    } else if (loadedForUser) {
+      // Signed out: start fresh so nothing from this account stays on screen
+      // for the next person who signs in on this device.
+      window.location.reload();
+    } else {
+      // Also reached by "Cancel" on the new-password step.
+      if (isRecovering()) {
+        finishRecovery();
+        showMode('signin');
+      }
+      setSignedIn(false);
     }
+  }
+
+  let currentSession = null;
+  initAuthScreen(auth, () => {
+    finishRecovery();
+    handleSession(currentSession);
+  });
+
+  if (linkFailed) {
+    showMode('signin', { error: 'That link has expired or was already used. Request a new one.' });
+  } else {
+    showMode('signin');
+  }
+
+  signOutBtn.addEventListener('click', auth.signOut);
+
+  auth.watchSession((session) => {
+    currentSession = session;
+    handleSession(session);
   });
 }
