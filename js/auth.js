@@ -8,6 +8,8 @@ const appUrl = () => window.location.origin + window.location.pathname;
 
 // Turn a Supabase error into a message that is safe and useful to show.
 function message(error, fallback) {
+  // Sent by the sign-up check in db/005_access_key.sql.
+  if (error.message === 'invalid_access_key') return "That access key isn't right.";
   switch (error.code) {
     case 'invalid_credentials':
       return 'Email or password is incorrect.';
@@ -45,11 +47,11 @@ export async function signIn(email, password, captchaToken) {
   return result(error, "Couldn't sign in. Check your connection and try again.");
 }
 
-export async function signUp(email, password, captchaToken) {
+export async function signUp(email, password, captchaToken, accessKey) {
   const { error } = await supabase.auth.signUp({
     email,
     password,
-    options: { emailRedirectTo: appUrl(), captchaToken },
+    options: { emailRedirectTo: appUrl(), captchaToken, data: { access_key: accessKey } },
   });
   return result(error, "Couldn't create the account. Try again.");
 }
