@@ -9,3 +9,7 @@
 
 export const SUPABASE_URL = 'https://jporxlodndnxmmsazgol.supabase.co';
 export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_USwGK9k10bsJce7cBOPirA_ThnlwTrZ';
+
+// Cloudflare Turnstile site key. Public, like the values above. The matching
+// SECRET key belongs only in the Supabase dashboard.
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAHH6He8q4gvNGKzL';

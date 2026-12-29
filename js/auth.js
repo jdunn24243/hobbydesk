@@ -22,6 +22,8 @@ function message(error, fallback) {
     case 'email_address_invalid':
     case 'validation_failed':
       return 'Check that your email address is correct.';
+    case 'captcha_failed':
+      return "Couldn't verify you're human. Try again.";
     case 'over_email_send_rate_limit':
     case 'over_request_rate_limit':
       return 'Too many tries. Wait a few minutes and try again.';
@@ -34,22 +36,29 @@ function message(error, fallback) {
 const result = (error, fallback) => ({ error: error ? message(error, fallback) : null });
 
 /** Each function resolves to { error }, where error is null on success. */
-export async function signIn(email, password) {
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
+export async function signIn(email, password, captchaToken) {
+  const { error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+    options: { captchaToken },
+  });
   return result(error, "Couldn't sign in. Check your connection and try again.");
 }
 
-export async function signUp(email, password) {
+export async function signUp(email, password, captchaToken) {
   const { error } = await supabase.auth.signUp({
     email,
     password,
-    options: { emailRedirectTo: appUrl() },
+    options: { emailRedirectTo: appUrl(), captchaToken },
   });
   return result(error, "Couldn't create the account. Try again.");
 }
 
-export async function sendPasswordReset(email) {
-  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: appUrl() });
+export async function sendPasswordReset(email, captchaToken) {
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: appUrl(),
+    captchaToken,
+  });
   return result(error, "Couldn't send the email. Try again.");
 }
 

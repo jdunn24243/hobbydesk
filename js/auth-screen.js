@@ -1,6 +1,8 @@
 // The signed-out screen. One form that changes shape for each step:
 // sign in, create account, forgot password, email sent, set new password.
 
+import { getCaptchaToken, resetCaptcha } from './captcha.js';
+
 const $ = (id) => document.getElementById(id);
 
 const MIN_PASSWORD = 8;
@@ -93,13 +95,26 @@ export function initAuthScreen(auth, onPasswordSaved) {
     $('auth-submit').disabled = true;
     $('auth-submit').textContent = view.busy;
 
+    // Setting a new password happens signed in, so it needs no human check.
+    let captcha = null;
+    if (submittedMode !== 'newPassword') {
+      captcha = await getCaptchaToken();
+      if (mode !== submittedMode) return;
+      if (!captcha) {
+        $('auth-submit').disabled = false;
+        $('auth-submit').textContent = view.submit;
+        return fail("Couldn't verify you're human yet. Try again.");
+      }
+    }
+
     const actions = {
-      signin: () => auth.signIn(email, password),
-      signup: () => auth.signUp(email, password),
-      forgot: () => auth.sendPasswordReset(email),
+      signin: () => auth.signIn(email, password, captcha),
+      signup: () => auth.signUp(email, password, captcha),
+      forgot: () => auth.sendPasswordReset(email, captcha),
       newPassword: () => auth.updatePassword(password),
     };
     const { error } = await actions[submittedMode]();
+    if (captcha) resetCaptcha(); // the token is spent either way
 
     // The screen may have moved on while we waited.
     if (mode !== submittedMode) return;

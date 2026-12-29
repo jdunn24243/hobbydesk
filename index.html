@@ -22,6 +22,7 @@
     js/supabase-client.js   the one shared Supabase client
     js/auth.js              accounts, passwords, session
     js/auth-screen.js       sign in / sign up / reset password screens
+    js/captcha.js           the "are you human" check
     js/email-link.js        reads confirmation and reset links
     js/nav.js               push / pop screen navigation
     js/cards.js             reads/writes the cards table
@@ -81,6 +82,8 @@
         </div>
 
         <div class="form-error" id="auth-error" role="alert"></div>
+
+        <div class="auth-captcha" id="auth-captcha"></div>
 
         <button class="btn-primary" id="auth-submit" type="submit">Sign in</button>
 
