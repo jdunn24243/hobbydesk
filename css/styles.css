@@ -4,32 +4,38 @@
    ============================================================ */
 :root {
   /* Backgrounds */
-  --bg:           #f4efe6;
-  --bg2:          #ede8dc;
-  --bg3:          #e6e0d2;
+  --bg:           #ffffff;
+  --bg2:          #f4f5f9;
+  --bg3:          #eceef4;
 
   /* Ink */
-  --ink:          #1a1612;
-  --ink2:         #5a5248;
-  --ink3:         #9a9080;
-  --ink4:         #b0a898;
+  --ink:          #10152b;
+  --ink2:         #3f4556;
+  --ink3:         #555a66;
+  --ink4:         #666b78;
+
+  /* Brand color: change these three to recolor the whole app */
+  --accent:       #1b2a6b;
+  --accent-soft:  #c3c9e6;   /* secondary text on the accent */
+  --on-accent:    #ffffff;
 
   /* Rules / borders */
-  --rule:         #d4ccc0;
-  --rule2:        #c8c0b4;
+  --rule:         #d5d8e4;
+  --rule2:        #b9bed0;
 
-  /* Semantic colors */
-  --pos:          #2a6818;   /* profit / positive */
-  --neg:          #b83020;   /* loss / negative */
-  --gold:         #9a7830;   /* hold time / neutral accent */
+  /* Semantic colors: only ever mean profit and loss */
+  --pos:          #08703f;
+  --neg:          #b42318;
+  --pos-on-accent: #8fe0b0;
+  --neg-on-accent: #ffb4a9;
 
   /* Typography */
-  --font-mono:    'IBM Plex Mono', monospace;
-  /* --font-display: 'Playfair Display', serif; */
+  --font-sans:    'IBM Plex Sans', system-ui, sans-serif;
 
   /* Spacing */
-  --screen-pad:   20px;
-  --radius:       8px;
+  --screen-pad:   16px;
+  --radius:       0px;
+  --line:         2px solid var(--accent);
 }
 
 /* ============================================================
@@ -47,7 +53,7 @@ html, body {
   overflow: hidden;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -176,16 +182,13 @@ html, body {
   border-bottom: 1px solid var(--rule);
 }
 .section-bar-label {
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
   color: var(--ink3);
 }
 .section-bar-count {
-  font-size: 8px;
+  font-size: 12px;
   color: var(--ink4);
-  letter-spacing: 0.06em;
 }
 
 /* --- Screen header (for Add Card / Search) --- */
@@ -200,7 +203,6 @@ html, body {
 .screen-header-title {
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.06em;
   color: var(--ink);
 }
 .back-btn {
@@ -212,9 +214,8 @@ html, body {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-family: var(--font-sans);
+  font-size: 13px;
 }
 
 /* --- Empty state --- */
@@ -229,7 +230,7 @@ html, body {
   margin-bottom: 6px;
 }
 .empty-state-sub {
-  font-size: 11px;
+  font-size: 13px;
   color: var(--ink3);
   line-height: 1.7;
 }
@@ -250,14 +251,11 @@ html, body {
   font-size: 22px;
   font-weight: 600;
   color: var(--ink);
-  letter-spacing: 0.02em;
 }
 .app-descriptor {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--ink4);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 /* ============================================================
@@ -283,16 +281,14 @@ html, body {
   padding-bottom: 3px;
 }
 .pnl-label {
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
   color: var(--ink4);
   margin-bottom: 4px;
   display: block;
 }
 .pnl-roi {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--pos);
   display: flex;
@@ -301,7 +297,7 @@ html, body {
 }
 .pnl-roi::before {
   content: '▲';
-  font-size: 8px;
+  font-size: 12px;
 }
 .pnl-roi.neg {
   color: var(--neg);
@@ -331,10 +327,8 @@ html, body {
   background: none;
   border: 0;
   border-radius: 0;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 13px;
   color: var(--ink4);
   cursor: pointer;
 }
@@ -350,7 +344,7 @@ html, body {
 .pnl-number.neg { color: var(--neg); }
 .stat-grid.stat-grid-single { grid-template-columns: 1fr; }
 .stat-cell-sub {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--ink4);
   margin-top: 2px;
 }
@@ -372,10 +366,8 @@ html, body {
   padding: 11px 15px;
 }
 .stat-cell-label {
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--ink4);
   margin-bottom: 4px;
 }
@@ -387,7 +379,7 @@ html, body {
 }
 .stat-cell-value.pos { color: var(--pos); }
 .stat-cell-value.neg { color: var(--neg); }
-.stat-cell-value.gold { color: var(--gold); }
+.stat-cell-value.gold { color: var(--ink); }
 
 /* ============================================================
    DASHBOARD — INVENTORY STRIPS
@@ -406,10 +398,8 @@ html, body {
 .inv-item {}
 .inv-item.right { text-align: right; }
 .inv-item-label {
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--ink4);
   margin-bottom: 3px;
 }
@@ -422,11 +412,10 @@ html, body {
 .inv-item-value.pos { color: var(--pos); }
 .inv-item-value.neg { color: var(--neg); }
 .inv-item-sub {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--ink4);
   margin-top: 2px;
-  letter-spacing: 0.02em;
 }
 
 /* ============================================================
@@ -454,18 +443,15 @@ html, body {
   border: none;
   padding: 0;
   cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 8px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 12px;
   color: var(--ink3);
 }
 .link-btn:active { color: var(--ink); }
 .footer-imprint-text {
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--ink4);
-  letter-spacing: 0.06em;
 }
 .footer-actions {
   display: flex;
@@ -479,11 +465,9 @@ html, body {
   border: none;
   border-radius: var(--radius);
   padding: 13px 16px;
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -523,14 +507,11 @@ body.is-signed-in #screen-login { display: none; }
 .login-wordmark {
   font-size: 40px;
   font-weight: 700;
-  letter-spacing: 0.02em;
   line-height: 1;
 }
 .login-descriptor {
   margin-top: 12px;
-  font-size: 9px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--ink4);
 }
 
@@ -545,9 +526,7 @@ body.is-signed-in #screen-login { display: none; }
 .form-fields { border-top: 1px solid var(--rule); }
 .field-label {
   display: block;
-  font-size: 8px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--ink4);
   margin-bottom: 6px;
 }
@@ -556,7 +535,7 @@ body.is-signed-in #screen-login { display: none; }
   background: none;
   border: none;
   outline: none;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 16px; /* 16px stops iOS Safari zooming on focus */
   color: var(--ink);
 }
@@ -565,7 +544,7 @@ body.is-signed-in #screen-login { display: none; }
 .form-error {
   min-height: 18px;
   margin: 14px 0 6px;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--neg);
 }
@@ -581,11 +560,10 @@ body.is-signed-in #screen-login { display: none; }
 .auth-title {
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.06em;
   margin-bottom: 14px;
 }
 .auth-note {
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.7;
   color: var(--ink2);
   overflow-wrap: anywhere;
@@ -625,8 +603,8 @@ textarea.field-input { resize: none; line-height: 1.5; }
   border: 1px solid var(--rule2);
   border-radius: var(--radius);
   padding: 9px 12px;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   color: var(--ink2);
   cursor: pointer;
 }
@@ -657,9 +635,7 @@ textarea.field-input { resize: none; line-height: 1.5; }
   padding: 1px 5px;
   border: 1px solid var(--rule2);
   border-radius: 3px;
-  font-size: 8px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--ink3);
   vertical-align: middle;
 }
@@ -680,11 +656,9 @@ textarea.field-input { resize: none; line-height: 1.5; }
   border: 1px solid var(--rule2);
   border-radius: var(--radius);
   padding: 13px 16px;
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   cursor: pointer;
 }
 .btn-secondary:active { border-color: var(--ink3); }
@@ -709,9 +683,7 @@ textarea.field-input { resize: none; line-height: 1.5; }
   color: var(--bg);
   border-radius: var(--radius);
   padding: 10px 16px;
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-size: 13px;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -729,7 +701,7 @@ textarea.field-input { resize: none; line-height: 1.5; }
   padding: 9px var(--screen-pad);
   background: var(--bg2);
   border-bottom: 1px solid var(--rule);
-  font-size: 10px;
+  font-size: 13px;
   color: var(--neg);
   flex-shrink: 0;
 }
@@ -754,7 +726,7 @@ textarea.field-input { resize: none; line-height: 1.5; }
   border-radius: var(--radius);
   outline: none;
   padding: 11px 12px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 16px; /* 16px stops iOS Safari zooming on focus */
   color: var(--ink);
   -webkit-appearance: none;
@@ -771,8 +743,7 @@ textarea.field-input { resize: none; line-height: 1.5; }
   border-bottom: 1px solid var(--rule);
 }
 .search-count {
-  font-size: 9px;
-  letter-spacing: 0.06em;
+  font-size: 12px;
   color: var(--ink4);
 }
 
@@ -784,7 +755,7 @@ textarea.field-input { resize: none; line-height: 1.5; }
   border: none;
   padding: 0;
   cursor: pointer;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
 }
 .switch-track {
   position: relative;
@@ -807,9 +778,7 @@ textarea.field-input { resize: none; line-height: 1.5; }
 .switch[aria-checked="true"] .switch-track { background: var(--ink); }
 .switch[aria-checked="true"] .switch-thumb { transform: translateX(12px); }
 .switch-label {
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--ink2);
 }
 
@@ -822,7 +791,7 @@ textarea.field-input { resize: none; line-height: 1.5; }
   border: none;
   border-bottom: 1px solid var(--rule);
   padding: 12px var(--screen-pad);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   color: var(--ink);
   cursor: pointer;
 }
@@ -835,15 +804,14 @@ textarea.field-input { resize: none; line-height: 1.5; }
 }
 .card-row-meta {
   margin-top: 4px;
-  font-size: 10px;
-  letter-spacing: 0.02em;
+  font-size: 13px;
   color: var(--ink3);
 }
 .card-row-meta .pos, .card-summary-sold.pos { color: var(--pos); }
 .card-row-meta .neg, .card-summary-sold.neg { color: var(--neg); }
 .list-message {
   padding: 28px var(--screen-pad);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.7;
   color: var(--ink3);
   text-align: center;
@@ -864,7 +832,7 @@ textarea.field-input { resize: none; line-height: 1.5; }
 }
 .card-summary-meta {
   margin-top: 6px;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--ink3);
 }
@@ -893,7 +861,7 @@ textarea.field-input { resize: none; line-height: 1.5; }
 .btn-danger:active { border-color: var(--neg); }
 .form-hint {
   margin-top: 6px;
-  font-size: 10px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--ink3);
 }
@@ -905,7 +873,7 @@ textarea.field-input { resize: none; line-height: 1.5; }
 .import-body [hidden] { display: none; }
 .import-body .form-actions { align-self: stretch; }
 .import-body .form-error { min-height: 0; margin: 0; }
-.import-line, .import-problem { font-size: 11px; line-height: 1.7; color: var(--ink2); overflow-wrap: anywhere; }
+.import-line, .import-problem { font-size: 13px; line-height: 1.7; color: var(--ink2); overflow-wrap: anywhere; }
 .import-problem { color: var(--neg); }
 .import-headline { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
 .import-pick { align-self: stretch; text-align: center; position: relative; }
@@ -914,7 +882,7 @@ textarea.field-input { resize: none; line-height: 1.5; }
 .import-prompt {
   padding: 16px var(--screen-pad);
   border-bottom: 1px solid var(--rule);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--ink2);
   text-align: center;
 }
@@ -928,18 +896,85 @@ textarea.field-input { resize: none; line-height: 1.5; }
 .import-select {
   width: 100%;
   padding: 10px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 16px; /* 16px stops iOS Safari zooming on focus */
   color: var(--ink);
   background: var(--bg);
   border: 1px solid var(--rule2);
   border-radius: var(--radius);
 }
-.import-sample { font-size: 10px; color: var(--ink3); overflow-wrap: anywhere; }
+.import-sample { font-size: 13px; color: var(--ink3); overflow-wrap: anywhere; }
 /* Children keep their height so the screen scrolls instead of squashing. */
 .import-body > * { flex-shrink: 0; }
 
-.field-hint { display: block; margin-top: 6px; font-size: 11px; color: var(--ink3); }
+.field-hint { display: block; margin-top: 6px; font-size: 13px; color: var(--ink3); }
+
+/* ============================================================
+   THE GRID LOOK
+   Edge-to-edge cells, solid accent rules, square corners.
+   ============================================================ */
+button, input, select, textarea { font-family: var(--font-sans); }
+
+.app-header, .screen-header, .dash-tabs, .section-bar, .inv-strip,
+.card-summary, .search-options { border-bottom: var(--line); }
+.inv-strip:last-of-type { border-bottom: var(--line); }
+.app-header { align-items: center; padding-block: calc(env(safe-area-inset-top, 0px) + 18px) 14px; }
+.app-name, .screen-header-title { font-weight: 600; letter-spacing: -0.01em; }
+.app-name { font-size: 20px; }
+.screen-header-title { font-size: 16px; }
+.back-btn { font-size: 14px; }
+
+.dash-tab { padding: 13px 0; font-size: 14px; font-weight: 600; color: var(--ink3); }
+.dash-tab[aria-selected='true'] { color: var(--ink); box-shadow: inset 0 -4px 0 var(--accent); }
+.dash-tab:focus-visible { outline-color: var(--accent); }
+
+/* The headline number sits in a solid block: label, number, detail. */
+.pnl-hero {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 20px var(--screen-pad);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-bottom: var(--line);
+}
+.pnl-meta { display: contents; }
+.pnl-label { order: -1; margin: 0; font-size: 14px; font-weight: 600; color: var(--accent-soft); }
+.pnl-number { font-size: clamp(38px, 13vw, 54px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; color: var(--on-accent); }
+.pnl-roi, .pnl-roi.plain, .pnl-roi.empty { color: var(--accent-soft); }
+.pnl-roi { color: var(--pos-on-accent); }
+.pnl-roi.neg, .pnl-number.neg { color: var(--neg-on-accent); }
+
+.stat-grid { gap: 2px; background: var(--accent); border-bottom: var(--line); }
+.stat-cell { padding: 14px var(--screen-pad); }
+.stat-cell-label, .inv-item-label { font-weight: 500; color: var(--ink2); }
+.stat-cell-value { font-size: 24px; line-height: 1.25; }
+.inv-strip { padding-block: 14px; gap: 12px; }
+.inv-item-value { font-size: 20px; }
+.section-bar { padding-block: 10px; align-items: center; }
+.section-bar-label { font-weight: 600; color: var(--ink); }
+
+.dashboard-footer { border-top: 0; }
+.btn-primary, .btn-secondary { min-height: 52px; font-size: 16px; font-weight: 600; }
+.btn-primary { background: var(--accent); color: var(--on-accent); }
+.btn-secondary { color: var(--accent); border: var(--line); }
+.btn-secondary.btn-danger { color: var(--neg); border-color: var(--neg); }
+.import-pick { display: flex; align-items: center; justify-content: center; }
+
+.login-brand { background: var(--accent); color: var(--on-accent); }
+.login-descriptor { color: var(--accent-soft); font-size: 14px; }
+.auth-title { font-size: 18px; }
+.form-fields { border-top: 0; }
+.field:focus-within { border-bottom-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
+.field-label { font-weight: 600; color: var(--ink2); }
+
+.pill { font-size: 14px; padding: 10px 14px; }
+.pill[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.field-check input { accent-color: var(--accent); }
+.switch[aria-checked="true"] .switch-track { background: var(--accent); }
+.search-input:focus { border-color: var(--accent); }
+.card-row-name { font-size: 15px; }
+.toast { background: var(--accent); color: var(--on-accent); }
 
 /* ============================================================
    COMPUTER LAYOUT
@@ -975,15 +1010,13 @@ textarea.field-input { resize: none; line-height: 1.5; }
     display: block;
     padding: 14px var(--screen-pad);
     background: var(--bg2);
-    border-bottom: 1.5px solid var(--ink);
-    font-size: 12px;
+    border-bottom: var(--line);
+    font-size: 15px;
     font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
   }
   .dash-panel .pnl-hero { flex-direction: column; align-items: flex-start; gap: 8px; min-height: 116px; }
-  .dash-panel .pnl-number { font-size: 36px; }
-  .dash-panel :is(.pnl-label, .stat-cell-label, .inv-item-label, .section-bar-label, .section-bar-count) { font-size: 10px; }
+  .dash-panel .pnl-number { font-size: 38px; }
+  .dash-panel :is(.pnl-label, .stat-cell-label, .inv-item-label, .section-bar-label, .section-bar-count) { font-size: 13px; }
 
   /* Sidebar */
   .app-header,
@@ -991,7 +1024,7 @@ textarea.field-input { resize: none; line-height: 1.5; }
     position: absolute;
     left: 0;
     width: 240px;
-    background: var(--ink);
+    background: var(--accent);
     border: 0;
   }
   .app-header {
@@ -1002,8 +1035,8 @@ textarea.field-input { resize: none; line-height: 1.5; }
     justify-content: flex-start;
     gap: 6px;
   }
-  .app-name { color: var(--bg); }
-  .app-descriptor { color: var(--ink3); }
+  .app-name { color: var(--on-accent); }
+  .app-descriptor { color: var(--accent-soft); }
   .dashboard-footer {
     top: 112px;
     bottom: 0;
@@ -1013,13 +1046,13 @@ textarea.field-input { resize: none; line-height: 1.5; }
   }
   .footer-actions { order: -1; }
   .footer-actions button { flex: none; padding-block: 14px; cursor: pointer; }
-  .footer-actions .btn-primary { background: var(--bg); color: var(--ink); }
-  .footer-actions .btn-secondary { background: transparent; color: var(--bg); border: 1px solid var(--ink2); }
+  .footer-actions .btn-primary { background: var(--on-accent); color: var(--accent); }
+  .footer-actions .btn-secondary { background: transparent; color: var(--on-accent); border: 2px solid var(--accent-soft); }
   .footer-imprint { margin: auto 0 0; flex-direction: column; align-items: flex-start; gap: 18px; }
   .footer-links { flex-direction: column-reverse; align-items: flex-start; gap: 14px; }
-  .dashboard-footer .link-btn { font-size: 11px; color: var(--rule2); }
-  .dashboard-footer .link-btn:hover { color: var(--bg); }
-  .footer-imprint-text { color: var(--ink3); font-size: 10px; }
+  .dashboard-footer .link-btn { font-size: 13px; color: var(--accent-soft); }
+  .dashboard-footer .link-btn:hover { color: var(--on-accent); }
+  .footer-imprint-text { color: var(--accent-soft); font-size: 13px; }
 
   /* Other screens open beside the sidebar, as a centered column. */
   #screen-add-card,
