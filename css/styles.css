@@ -384,40 +384,6 @@ html, body {
 /* ============================================================
    DASHBOARD — INVENTORY STRIPS
    ============================================================ */
-.inv-strip {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 10px var(--screen-pad);
-  border-bottom: 1px solid var(--rule);
-  flex-shrink: 0;
-}
-.inv-strip:last-of-type {
-  border-bottom: none;
-}
-.inv-item {}
-.inv-item.right { text-align: right; }
-.inv-item-label {
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--ink4);
-  margin-bottom: 3px;
-}
-.inv-item-value {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-}
-.inv-item-value.pos { color: var(--pos); }
-.inv-item-value.neg { color: var(--neg); }
-.inv-item-sub {
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--ink4);
-  margin-top: 2px;
-}
-
 /* ============================================================
    DASHBOARD — FOOTER
    ============================================================ */
@@ -915,9 +881,8 @@ textarea.field-input { resize: none; line-height: 1.5; }
    ============================================================ */
 button, input, select, textarea { font-family: var(--font-sans); }
 
-.app-header, .screen-header, .dash-tabs, .section-bar, .inv-strip,
+.app-header, .screen-header, .dash-tabs, .section-bar,
 .card-summary, .search-options { border-bottom: var(--line); }
-.inv-strip:last-of-type { border-bottom: var(--line); }
 .app-header { align-items: center; padding-block: calc(env(safe-area-inset-top, 0px) + 18px) 14px; }
 .app-name, .screen-header-title { font-weight: 600; letter-spacing: -0.01em; }
 .app-name { font-size: 20px; }
@@ -946,12 +911,12 @@ button, input, select, textarea { font-family: var(--font-sans); }
 .pnl-roi.neg, .pnl-number.neg { color: var(--neg-on-accent); }
 
 .stat-grid { gap: 2px; background: var(--accent); border-bottom: var(--line); }
-.stat-cell { padding: 14px var(--screen-pad); }
-.stat-cell-label, .inv-item-label { font-weight: 500; color: var(--ink2); }
-.stat-cell-value { font-size: 24px; line-height: 1.25; }
-.inv-strip { padding-block: 14px; gap: 12px; }
-.inv-item-value { font-size: 20px; }
-.section-bar { padding-block: 10px; align-items: center; }
+/* One cell height everywhere, so rows line up across tabs and columns. */
+.stat-cell { padding: 14px var(--screen-pad); min-height: 104px; }
+.stat-cell-label { font-weight: 500; color: var(--ink2); }
+.stat-cell-value { font-size: 24px; line-height: 1.25; white-space: nowrap; }
+.stat-cell-value.range { font-size: 18px; line-height: 30px; }
+.section-bar { height: 40px; padding-block: 0; align-items: center; }
 .section-bar-label { font-weight: 600; color: var(--ink); }
 
 .dashboard-footer { border-top: 0; }
@@ -1016,7 +981,8 @@ button, input, select, textarea { font-family: var(--font-sans); }
   }
   .dash-panel .pnl-hero { flex-direction: column; align-items: flex-start; gap: 8px; min-height: 116px; }
   .dash-panel .pnl-number { font-size: 38px; }
-  .dash-panel :is(.pnl-label, .stat-cell-label, .inv-item-label, .section-bar-label, .section-bar-count) { font-size: 13px; }
+  .dash-panel .stat-cell { min-height: 118px; }
+  .dash-panel :is(.pnl-label, .stat-cell-label, .section-bar-label, .section-bar-count) { font-size: 13px; }
 
   /* Sidebar */
   .app-header,

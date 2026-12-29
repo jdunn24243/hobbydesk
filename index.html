@@ -50,7 +50,7 @@
   href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
   rel="stylesheet"
 >
-<link rel="stylesheet" href="css/styles.css?v=d87c381d">
+<link rel="stylesheet" href="css/styles.css?v=749a9f20">
 </head>
 <body class="is-loading">
 
@@ -146,6 +146,10 @@
             <span class="pnl-roi plain">sales − total spent</span>
           </div>
         </div>
+        <div class="section-bar">
+          <span class="section-bar-label">All cards</span>
+          <span class="section-bar-count" id="ov-count">— cards</span>
+        </div>
         <div class="stat-grid">
           <div class="stat-cell">
             <div class="stat-cell-label">Total spent · all cards</div>
@@ -240,27 +244,25 @@
           <span class="section-bar-label">Unsold inventory</span>
           <span class="section-bar-count" id="inv-count">— cards</span>
         </div>
-        <div class="inv-strip">
-          <div class="inv-item">
-            <div class="inv-item-label">Total invested</div>
-            <div class="inv-item-value" id="inv-cost">—</div>
+        <div class="stat-grid">
+          <div class="stat-cell">
+            <div class="stat-cell-label">Total invested</div>
+            <div class="stat-cell-value" id="inv-cost">—</div>
           </div>
-          <div class="inv-item right">
-            <div class="inv-item-label">Value range</div>
-            <div class="inv-item-value" id="inv-est">—</div>
-            <div class="inv-item-sub">cost ±20%</div>
+          <div class="stat-cell">
+            <div class="stat-cell-label">Value range</div>
+            <div class="stat-cell-value range" id="inv-est">—</div>
+            <div class="stat-cell-sub">cost ±20%</div>
           </div>
-        </div>
-        <div class="inv-strip">
-          <div class="inv-item">
-            <div class="inv-item-label">Proj. at hist. ROI</div>
-            <div class="inv-item-value" id="inv-proj">—</div>
-            <div class="inv-item-sub" id="inv-proj-note"></div>
+          <div class="stat-cell">
+            <div class="stat-cell-label">Proj. at hist. ROI</div>
+            <div class="stat-cell-value" id="inv-proj">—</div>
+            <div class="stat-cell-sub" id="inv-proj-note"></div>
           </div>
-          <div class="inv-item right">
-            <div class="inv-item-label">Unrealized gain</div>
-            <div class="inv-item-value pos" id="inv-gain">—</div>
-            <div class="inv-item-sub" id="inv-gain-pct">—</div>
+          <div class="stat-cell">
+            <div class="stat-cell-label">Unrealized gain</div>
+            <div class="stat-cell-value pos" id="inv-gain">—</div>
+            <div class="stat-cell-sub" id="inv-gain-pct"></div>
           </div>
         </div>
       </div>
@@ -610,7 +612,7 @@
     "./js/cards.js": "./js/cards.js?v=8eeb0f67",
     "./js/config.js": "./js/config.js?v=ba41232d",
     "./js/csv.js": "./js/csv.js?v=62a00cf2",
-    "./js/dashboard.js": "./js/dashboard.js?v=f107999f",
+    "./js/dashboard.js": "./js/dashboard.js?v=b19ef045",
     "./js/edit-card.js": "./js/edit-card.js?v=63a43074",
     "./js/email-link.js": "./js/email-link.js?v=35890cb9",
     "./js/export.js": "./js/export.js?v=b18a7466",

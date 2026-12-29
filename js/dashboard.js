@@ -40,6 +40,7 @@ function render(m) {
   const netEl = $('ov-net');
   netEl.textContent = signedExact(overall.netCash);
   netEl.className = 'pnl-number' + (overall.netCash < 0 ? ' neg' : '');
+  $('ov-count').textContent = plural(overall.count, 'card');
   $('ov-spent').textContent = exact(overall.spent);
   $('ov-spent-sub').textContent = plural(overall.count, 'card');
   $('ov-cash').textContent = exact(overall.cashBack);
@@ -108,7 +109,7 @@ function render(m) {
       heroPctEl.className = 'pnl-roi' + (inv.unrealizedPct < 0 ? ' neg' : '');
     }
     gainEl.textContent = signedMoney(inv.unrealized);
-    setTone(gainEl, 'inv-item-value', inv.unrealized);
+    setTone(gainEl, 'stat-cell-value', inv.unrealized);
     gainPctEl.textContent =
       inv.unrealizedPct === null ? '' : signedPct(inv.unrealizedPct) + ' on cost';
   } else {
@@ -117,7 +118,7 @@ function render(m) {
     heroPctEl.textContent = DASH;
     heroPctEl.className = 'pnl-roi empty';
     gainEl.textContent = DASH;
-    setTone(gainEl, 'inv-item-value', 0);
+    setTone(gainEl, 'stat-cell-value', 0);
     gainPctEl.textContent = '';
   }
 }
