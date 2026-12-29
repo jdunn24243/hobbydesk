@@ -34,9 +34,9 @@ function cell(value, isTyped) {
   return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 }
 
-/** @returns {string} CSV text for the cards, oldest purchase first. */
+/** @returns {string} CSV text for the cards, undated then oldest purchase first. */
 export function toCsv(cards) {
-  const sorted = [...cards].sort((a, b) => a.purchase_date.localeCompare(b.purchase_date));
+  const sorted = [...cards].sort((a, b) => (a.purchase_date ?? '').localeCompare(b.purchase_date ?? ''));
   const rows = [
     COLUMNS.map(([name]) => name),
     ...sorted.map((c) => COLUMNS.map(([name, get]) => cell(get(c), TYPED.has(name)))),

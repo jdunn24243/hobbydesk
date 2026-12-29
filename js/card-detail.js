@@ -63,7 +63,7 @@ function renderSummary() {
     `Cost ${formatMoney(card.cost)}`,
     card.purchase_location,
     formatShortDate(card.purchase_date),
-    `held ${held} ${held === 1 ? 'day' : 'days'}`,
+    held === null ? null : `held ${held} ${held === 1 ? 'day' : 'days'}`,
   ]
     .filter(Boolean)
     .join(' · ');
@@ -91,7 +91,7 @@ export function showCard(selected) {
 
   if (isSold()) {
     els.price.value = card.sale.toFixed(2);
-    els.date.value = card.sell_date;
+    els.date.value = card.sell_date ?? '';
     location.set(card.sale_location);
     els.save.textContent = 'Update sale';
     els.undo.hidden = false;
@@ -103,7 +103,7 @@ export function showCard(selected) {
     els.undo.hidden = true;
   }
   els.notes.value = card.notes ?? '';
-  els.date.min = card.purchase_date;
+  els.date.min = card.purchase_date ?? '';
   updatePreview();
 }
 
@@ -132,9 +132,11 @@ function readForm() {
   if (sale === null) return { error: 'Enter what you received as dollars and cents, like 20.00.' };
 
   const sellDate = els.date.value;
-  if (!sellDate) return { error: 'Pick the sell date.' };
+  // A sale that was imported without a date can be updated without inventing one.
+  const mayBeUndated = isSold() && !card.sell_date;
+  if (!sellDate && !mayBeUndated) return { error: 'Pick the sell date.' };
   if (sellDate > todayLocal()) return { error: "Sell date can't be in the future." };
-  if (sellDate < card.purchase_date) {
+  if (sellDate && sellDate < card.purchase_date) {
     return { error: `Sell date can't be before the purchase date (${formatShortDate(card.purchase_date)}).` };
   }
 
@@ -142,7 +144,7 @@ function readForm() {
   if (saleLocation === null) return { error: 'Pick where you sold it.' };
   if (saleLocation === '') return { error: 'Type where you sold it.' };
 
-  return { values: { sale, sellDate, saleLocation, notes: els.notes.value.trim() || null } };
+  return { values: { sale, sellDate: sellDate || null, saleLocation, notes: els.notes.value.trim() || null } };
 }
 
 // ---------- saving ----------
@@ -225,7 +227,7 @@ export function initCardDetail() {
     card = event.detail;
     renderSummary();
     els.notes.value = card.notes ?? '';
-    els.date.min = card.purchase_date;
+    els.date.min = card.purchase_date ?? '';
     updatePreview();
   });
 

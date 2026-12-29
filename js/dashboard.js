@@ -71,6 +71,9 @@ function render(m) {
   $('sold-profit').textContent = signedExact(sold.profit);
   setTone($('sold-profit'), 'stat-cell-value', sold.profit);
   $('sold-hold').textContent = sold.avgHoldDays === null ? DASH : plural(sold.avgHoldDays, 'day');
+  $('sold-hold-note').textContent = sold.missingDates
+    ? `${plural(sold.missingDates, 'sold card')} missing dates, not counted`
+    : '';
 
   // ----- inventory -----
   $('inv-count').textContent = plural(inv.count, 'card');

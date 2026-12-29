@@ -40,11 +40,15 @@ function prepare(rows) {
         .join(' ')
         .toLowerCase(),
     }))
-    .sort((a, b) =>
-      a.purchase_date === b.purchase_date
-        ? b._index - a._index
-        : a.purchase_date < b.purchase_date ? 1 : -1,
-    );
+    .sort(newestFirst);
+}
+
+// Newest purchase first; cards with no date go last.
+function newestFirst(a, b) {
+  const x = a.purchase_date ?? '';
+  const y = b.purchase_date ?? '';
+  if (x === y) return b._index - a._index;
+  return x < y ? 1 : -1;
 }
 
 async function load() {
@@ -103,7 +107,7 @@ function rowFor(card) {
       formatMoney(card.cost),
       card.purchase_location,
       formatShortDate(card.purchase_date),
-      `${held}d`,
+      held === null ? null : `${held}d`,
     ]
       .filter(Boolean)
       .join(' · ');

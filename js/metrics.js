@@ -71,10 +71,12 @@ export function computeMetrics(cards) {
   const soldRevenue = sold.reduce((sum, r) => sum + r.sale, 0);
   const profit = soldRevenue - soldCost;
   const totalRoi = soldCost > 0 ? profit / soldCost : null;
-  const avgHoldDays = sold.length
+  // Hold time needs both dates. Cards missing one are counted and reported.
+  const dated = sold.filter((r) => r.c.purchase_date && r.c.sell_date);
+  const avgHoldDays = dated.length
     ? Math.round(
-        sold.reduce((sum, r) => sum + daysBetween(r.c.purchase_date, r.c.sell_date), 0) /
-          sold.length,
+        dated.reduce((sum, r) => sum + daysBetween(r.c.purchase_date, r.c.sell_date), 0) /
+          dated.length,
       )
     : null;
 
@@ -125,6 +127,7 @@ export function computeMetrics(cards) {
       totalRoi, // fraction (0.776 = 77.6%) or null
       avgCardRoi, // fraction or null
       avgHoldDays, // whole days or null
+      missingDates: sold.length - dated.length, // left out of hold time
     },
     inventory: {
       count: unsold.length,
