@@ -42,7 +42,7 @@ export function showEdit(selected) {
   els.error.textContent = '';
   els.name.value = card.card_name;
   els.cost.value = Number(card.cost).toFixed(2);
-  els.date.value = card.purchase_date;
+  els.date.value = card.purchase_date ?? '';
   els.date.max = card.sell_date || todayLocal();
   els.notes.value = card.notes ?? '';
   els.lot.checked = Boolean(card.is_lot);
@@ -61,6 +61,7 @@ async function save() {
 
   const { card: values, error: validationError } = readCardFields(els, location, {
     latestDate: card.sell_date,
+    allowNoDate: !card.purchase_date,
   });
   if (validationError) {
     els.error.textContent = validationError;

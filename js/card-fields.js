@@ -6,12 +6,13 @@ import { todayLocal, parseDollars } from './util.js';
  * Read and validate the purchase fields of a card form.
  * @param {{ name, cost, date, notes, lot }} els the form's input elements
  * @param {{ read(): string|null }} location a location picker
- * @param {{ latestDate?: string|null }} [options]
+ * @param {{ latestDate?: string|null, allowNoDate?: boolean }} [options]
  *        latestDate: the purchase date can't be later than this (a sold
  *        card can't have been bought after it was sold)
+ *        allowNoDate: keep an imported card's unknown date unknown
  * @returns {{ card } | { error: string }} a message safe to show the user
  */
-export function readCardFields(els, location, { latestDate = null } = {}) {
+export function readCardFields(els, location, { latestDate = null, allowNoDate = false } = {}) {
   const cardName = els.name.value.trim();
   if (!cardName) return { error: 'Enter the card name.' };
 
@@ -19,7 +20,7 @@ export function readCardFields(els, location, { latestDate = null } = {}) {
   if (cost === null) return { error: 'Enter the cost as dollars and cents, like 12.50.' };
 
   const purchaseDate = els.date.value;
-  if (!purchaseDate) return { error: 'Pick the purchase date.' };
+  if (!purchaseDate && !allowNoDate) return { error: 'Pick the purchase date.' };
   if (purchaseDate > todayLocal()) {
     return { error: "Purchase date can't be in the future." };
   }
@@ -35,7 +36,7 @@ export function readCardFields(els, location, { latestDate = null } = {}) {
     card: {
       cardName,
       cost,
-      purchaseDate,
+      purchaseDate: purchaseDate || null,
       purchaseLocation,
       notes: els.notes.value.trim() || null,
       isLot: els.lot.checked,

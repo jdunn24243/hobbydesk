@@ -8,12 +8,15 @@ export function todayLocal() {
 }
 
 // Whole days between two YYYY-MM-DD dates (parsed as UTC so DST can't skew it).
+// Null if either date is unknown (imported cards may have none).
 export function daysBetween(fromDate, toDate) {
+  if (!fromDate || !toDate) return null;
   return Math.round((Date.parse(toDate) - Date.parse(fromDate)) / 86400000);
 }
 
 // 'Dec 12', or 'Dec 12, 2025' when it isn't this year.
 export function formatShortDate(isoDate) {
+  if (!isoDate) return null;
   const [y, m, d] = isoDate.split('-').map(Number);
   const sameYear = y === new Date().getFullYear();
   return new Date(y, m - 1, d).toLocaleDateString('en-US', {
