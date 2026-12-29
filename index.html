@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="HobbyDesk">
-<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#ffffff">
 <title>HobbyDesk</title>
 
 <!--
@@ -44,18 +44,13 @@
     js/dashboard.js         loads cards and renders the dashboard
     js/app.js               entry point — wires everything together
     db/                     SQL that defines the database
-
-  Typography note: Playfair Display import is commented out below.
-  To switch the P&L hero number to serif, uncomment the import and
-  update --font-display in :root. One-line change.
 -->
 
 <link
-  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap"
+  href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
   rel="stylesheet"
 >
-<!-- <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet"> -->
-<link rel="stylesheet" href="css/styles.css?v=ac5015fc">
+<link rel="stylesheet" href="css/styles.css?v=d87c381d">
 </head>
 <body class="is-loading">
 
@@ -285,7 +280,7 @@
             <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
               <path d="M5 1v8M1 5h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
             </svg>
-            Add Card
+            Add card
           </button>
           <button class="btn-secondary btn-with-icon" data-push="screen-search" type="button">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
@@ -308,7 +303,7 @@
           </svg>
           Back
         </button>
-        <span class="screen-header-title">IMPORT</span>
+        <span class="screen-header-title">Import</span>
         <div style="width:40px"></div><!-- spacer for centering -->
       </div>
       <div class="card-form import-body">
@@ -341,7 +336,7 @@
           </svg>
           Back
         </button>
-        <span class="screen-header-title">ADD CARD</span>
+        <span class="screen-header-title">Add card</span>
         <div style="width:40px"></div><!-- spacer for centering -->
       </div>
       <form class="card-form" id="add-card-form" novalidate>
@@ -388,7 +383,7 @@
 
         <div class="form-actions">
           <button class="btn-primary" id="card-save" type="submit">Save</button>
-          <button class="btn-secondary" id="card-save-another" type="button">Save + Add Another</button>
+          <button class="btn-secondary" id="card-save-another" type="button">Save + add another</button>
         </div>
       </form>
     </div><!-- /add-card -->
@@ -403,7 +398,7 @@
             </svg>
             Back
           </button>
-          <span class="screen-header-title">SELL / EDIT</span>
+          <span class="screen-header-title">Sell / Edit</span>
           <div style="width:40px"></div>
         </div>
 
@@ -439,7 +434,7 @@
           </svg>
           Back
         </button>
-        <span class="screen-header-title">CARD</span>
+        <span class="screen-header-title">Card</span>
         <div style="width:40px"></div>
       </div>
 
@@ -499,7 +494,7 @@
           </svg>
           Back
         </button>
-        <span class="screen-header-title">EDIT CARD</span>
+        <span class="screen-header-title">Edit card</span>
         <div style="width:40px"></div>
       </div>
 
@@ -561,7 +556,7 @@
           </svg>
           Back
         </button>
-        <span class="screen-header-title">GRADING COST</span>
+        <span class="screen-header-title">Grading cost</span>
         <div style="width:40px"></div>
       </div>
 
