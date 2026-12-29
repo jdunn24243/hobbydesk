@@ -229,11 +229,7 @@ html, body {
   flex-shrink: 0;
   background: var(--bg);
 }
-.app-name {
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--ink);
-}
+.app-name { width: 146px; }
 .app-descriptor {
   font-size: 12px;
   font-weight: 400;
@@ -452,11 +448,7 @@ body.is-signed-in #screen-login { display: none; }
   padding: calc(env(safe-area-inset-top, 0px) + 56px) var(--screen-pad) 32px;
   flex-shrink: 0;
 }
-.login-wordmark {
-  font-size: 40px;
-  font-weight: 700;
-  line-height: 1;
-}
+.login-wordmark { width: min(100%, 300px); }
 .login-descriptor {
   margin-top: 12px;
   font-size: 12px;
@@ -865,9 +857,8 @@ button, input, select, textarea { font-family: var(--font-sans); }
 
 .app-header, .screen-header, .dash-tabs,
 .card-summary, .search-options { border-bottom: var(--line); }
-.app-header { align-items: center; padding-block: calc(env(safe-area-inset-top, 0px) + 18px) 14px; }
-.app-name, .screen-header-title { font-weight: 600; letter-spacing: -0.01em; }
-.app-name { font-size: 20px; }
+.app-header { align-items: center; padding-block: calc(env(safe-area-inset-top, 0px) + 12px) 9px; }
+.screen-header-title { font-weight: 600; letter-spacing: -0.01em; }
 .screen-header-title { font-size: 16px; }
 .back-btn { font-size: 14px; }
 
@@ -919,6 +910,24 @@ button, input, select, textarea { font-family: var(--font-sans); }
 .search-input:focus { border-color: var(--accent); }
 .card-row-name { font-size: 15px; }
 .toast { background: var(--accent); color: var(--on-accent); }
+
+/* The logo: the name with a rising arrow behind it. --mark-halo is the
+   background color, which keeps the line from touching the letters. */
+.wordmark-source { position: absolute; width: 0; height: 0; overflow: hidden; }
+.wordmark { display: block; height: auto; aspect-ratio: 576 / 164; flex-shrink: 0; }
+.wordmark-line { fill: none; stroke: var(--mark-line, #7580ad); stroke-width: 8; stroke-linecap: round; }
+.wordmark-arrow { fill: var(--mark-line, #7580ad); }
+.wordmark-name {
+  fill: var(--mark-name, var(--accent));
+  stroke: var(--mark-halo, var(--bg));
+  stroke-width: 12;
+  paint-order: stroke;
+}
+.login-wordmark {
+  --mark-name: var(--on-accent);
+  --mark-line: var(--accent-soft);
+  --mark-halo: var(--accent);
+}
 
 /* ============================================================
    COMPUTER LAYOUT
@@ -980,7 +989,12 @@ button, input, select, textarea { font-family: var(--font-sans); }
     justify-content: flex-start;
     gap: 6px;
   }
-  .app-name { color: var(--on-accent); }
+  .app-name {
+    width: 180px;
+    --mark-name: var(--on-accent);
+    --mark-line: var(--accent-soft);
+    --mark-halo: var(--accent);
+  }
   .app-descriptor { color: var(--accent-soft); }
   .dashboard-footer {
     top: 112px;
