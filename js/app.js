@@ -34,6 +34,8 @@ try {
   initSearch();
   dashboard = await import('./dashboard.js');
   dashboard.initDashboard();
+  const { initExport } = await import('./export.js');
+  initExport();
 } catch (err) {
   console.error('Could not load the app scripts:', err);
   setSignedIn(false);

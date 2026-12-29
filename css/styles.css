@@ -410,6 +410,10 @@ html, body {
   align-items: center;
   margin-bottom: 7px;
 }
+.footer-links {
+  display: flex;
+  gap: 18px;
+}
 .link-btn {
   background: none;
   border: none;

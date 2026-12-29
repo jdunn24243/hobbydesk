@@ -33,6 +33,8 @@
     js/grading.js           the Grading screen (add a grading cost)
     js/card-fields.js       validation shared by Add Card and Edit Card
     js/location-picker.js   location pills shared by both forms
+    js/csv.js               the export file layout
+    js/export.js            the Export link
     js/util.js              dates, money parsing and formatting
     js/metrics.js           dashboard math (pure functions)
     js/dashboard.js         loads cards and renders the dashboard
@@ -49,7 +51,7 @@
   rel="stylesheet"
 >
 <!-- <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet"> -->
-<link rel="stylesheet" href="css/styles.css?v=652b8a02">
+<link rel="stylesheet" href="css/styles.css?v=09553473">
 </head>
 <body class="is-loading">
 
@@ -253,7 +255,10 @@
       <!-- Footer -->
       <div class="dashboard-footer">
         <div class="footer-imprint">
-          <button class="link-btn" id="sign-out-btn" type="button">Sign out</button>
+          <div class="footer-links">
+            <button class="link-btn" id="sign-out-btn" type="button">Sign out</button>
+            <button class="link-btn" id="export-btn" type="button">Export</button>
+          </div>
           <span class="footer-imprint-text">by Lakes and Loons Cards</span>
         </div>
         <div class="footer-actions">
@@ -549,7 +554,7 @@
 {
   "imports": {
     "./js/add-card.js": "./js/add-card.js?v=c4eb6150",
-    "./js/app.js": "./js/app.js?v=4919b26b",
+    "./js/app.js": "./js/app.js?v=b7e64c72",
     "./js/auth-screen.js": "./js/auth-screen.js?v=7f465751",
     "./js/auth.js": "./js/auth.js?v=f7425fd6",
     "./js/captcha.js": "./js/captcha.js?v=95345f82",
@@ -557,9 +562,11 @@
     "./js/card-fields.js": "./js/card-fields.js?v=ae3ff1b4",
     "./js/cards.js": "./js/cards.js?v=88ae5516",
     "./js/config.js": "./js/config.js?v=ba41232d",
+    "./js/csv.js": "./js/csv.js?v=27dc020c",
     "./js/dashboard.js": "./js/dashboard.js?v=61146dac",
     "./js/edit-card.js": "./js/edit-card.js?v=7a6a7d17",
     "./js/email-link.js": "./js/email-link.js?v=35890cb9",
+    "./js/export.js": "./js/export.js?v=0fd1e577",
     "./js/grading.js": "./js/grading.js?v=593aed60",
     "./js/location-picker.js": "./js/location-picker.js?v=465aebc6",
     "./js/metrics.js": "./js/metrics.js?v=50a9c78d",
@@ -571,6 +578,6 @@
   }
 }
 </script>
-<script type="module" src="js/app.js?v=4919b26b"></script>
+<script type="module" src="js/app.js?v=b7e64c72"></script>
 </body>
 </html>
