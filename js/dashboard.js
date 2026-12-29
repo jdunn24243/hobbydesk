@@ -40,7 +40,6 @@ function render(m) {
   const netEl = $('ov-net');
   netEl.textContent = signedExact(overall.netCash);
   netEl.className = 'pnl-number' + (overall.netCash < 0 ? ' neg' : '');
-  $('ov-count').textContent = plural(overall.count, 'card');
   $('ov-spent').textContent = exact(overall.spent);
   $('ov-spent-sub').textContent = plural(overall.count, 'card');
   $('ov-cash').textContent = exact(overall.cashBack);
