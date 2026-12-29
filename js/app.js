@@ -2,6 +2,7 @@
 
 import { initNav } from './nav.js';
 import { initAuthScreen, showMode, isShowing } from './auth-screen.js';
+import { startCaptcha } from './captcha.js';
 import { linkFailed, isRecovering, finishRecovery } from './email-link.js';
 
 const signOutBtn = document.getElementById('sign-out-btn');
@@ -9,6 +10,7 @@ const signOutBtn = document.getElementById('sign-out-btn');
 function setSignedIn(isSignedIn) {
   document.body.classList.remove('is-loading');
   document.body.classList.toggle('is-signed-in', isSignedIn);
+  if (!isSignedIn) startCaptcha(); // only needed on the signed-out screen
 }
 
 initNav();

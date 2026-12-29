@@ -551,6 +551,7 @@ body.is-signed-in #screen-login { display: none; }
   color: var(--ink2);
   overflow-wrap: anywhere;
 }
+.auth-captcha:not(:empty) { margin-bottom: 8px; }
 .auth-links {
   display: flex;
   justify-content: space-between;
