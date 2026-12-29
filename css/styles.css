@@ -887,3 +887,21 @@ textarea.field-input { resize: none; line-height: 1.5; }
 }
 .import-prompt[hidden] { display: none; }
 .import-prompt button { margin-top: 10px; }
+
+#import-map { align-self: stretch; display: flex; flex-direction: column; gap: 10px; }
+#import-map:empty { display: none; }
+#import-map .btn-primary { flex: none; }
+.import-field { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 10px; border-top: 1px solid var(--rule); }
+.import-select {
+  width: 100%;
+  padding: 10px;
+  font-family: var(--font-mono);
+  font-size: 16px; /* 16px stops iOS Safari zooming on focus */
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--rule2);
+  border-radius: var(--radius);
+}
+.import-sample { font-size: 10px; color: var(--ink3); overflow-wrap: anywhere; }
+/* Children keep their height so the screen scrolls instead of squashing. */
+.import-body > * { flex-shrink: 0; }
