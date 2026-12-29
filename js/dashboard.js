@@ -34,6 +34,8 @@ function setTone(el, base, value) {
 function render(m) {
   const { overall, sold, inventory: inv } = m;
 
+  $('import-prompt').hidden = overall.count > 0;
+
   // ----- overview -----
   const netEl = $('ov-net');
   netEl.textContent = signedExact(overall.netCash);

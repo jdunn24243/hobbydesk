@@ -7,6 +7,7 @@ const stack = [];
 
 const SLIDE_SCREENS = [
   'screen-add-card',
+  'screen-import',
   'screen-search',
   'screen-card',
   'screen-edit',

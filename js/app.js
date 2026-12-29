@@ -19,6 +19,7 @@ initNav();
 // dynamically so a failed download (offline, blocked network) shows a message
 // instead of leaving a blank screen.
 let auth;
+let importer;
 let dashboard;
 try {
   auth = await import('./auth.js');
@@ -36,6 +37,8 @@ try {
   dashboard.initDashboard();
   const { initExport } = await import('./export.js');
   initExport();
+  importer = await import('./import.js');
+  importer.initImport();
 } catch (err) {
   console.error('Could not load the app scripts:', err);
   setSignedIn(false);
@@ -59,6 +62,7 @@ if (auth) {
       setSignedIn(true);
       if (session.user.id !== loadedForUser) {
         loadedForUser = session.user.id;
+        importer.setImportUser(session.user.id);
         dashboard.refreshDashboard();
       }
     } else if (loadedForUser) {
