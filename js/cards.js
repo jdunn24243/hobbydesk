@@ -139,3 +139,38 @@ export async function deleteCard(id) {
   if (!data || data.length === 0) return { error: "Couldn't find that card to delete." };
   return { error: null };
 }
+
+// Imports are saved in chunks so one request never gets too large.
+const INSERT_CHUNK = 500;
+
+/**
+ * Insert many cards tagged with one batch id, so they can be removed together.
+ * All or nothing: if any chunk fails, the chunks already saved are removed.
+ * @returns {Promise<{ error: string|null }>}
+ */
+export async function importCards(records, batchId) {
+  for (let from = 0; from < records.length; from += INSERT_CHUNK) {
+    const rows = records.slice(from, from + INSERT_CHUNK).map((r) => ({ ...r, import_batch: batchId }));
+    const { error } = await supabase.from('cards').insert(rows);
+    if (error) {
+      console.error('Import failed:', error);
+      const { error: cleanupError } = await deleteBatch(batchId);
+      return {
+        error: cleanupError
+          ? 'The import stopped partway. Use Undo import, then try again.'
+          : "Couldn't import, so nothing was saved. Try again.",
+      };
+    }
+  }
+  return { error: null };
+}
+
+/** Remove every card that came in with one import. */
+export async function deleteBatch(batchId) {
+  const { error } = await supabase.from('cards').delete().eq('import_batch', batchId);
+  if (error) {
+    console.error('Undoing import failed:', error);
+    return { error: "Couldn't undo. Check your connection and try again." };
+  }
+  return { error: null };
+}

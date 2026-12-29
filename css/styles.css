@@ -101,6 +101,7 @@ html, body {
 }
 
 #screen-add-card,
+#screen-import,
 #screen-search,
 #screen-card,
 #screen-edit,
@@ -113,6 +114,7 @@ html, body {
 #screen-grading { z-index: 4; }
 
 #screen-add-card.is-active,
+#screen-import.is-active,
 #screen-search.is-active,
 #screen-card.is-active,
 #screen-edit.is-active,
@@ -862,3 +864,26 @@ textarea.field-input { resize: none; line-height: 1.5; }
   line-height: 1.6;
   color: var(--ink3);
 }
+
+/* ============================================================
+   IMPORT
+   ============================================================ */
+.import-body { padding-top: 16px; gap: 12px; align-items: flex-start; }
+.import-body [hidden] { display: none; }
+.import-body .form-actions { align-self: stretch; }
+.import-body .form-error { min-height: 0; margin: 0; }
+.import-line, .import-problem { font-size: 11px; line-height: 1.7; color: var(--ink2); overflow-wrap: anywhere; }
+.import-problem { color: var(--neg); }
+.import-headline { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.import-pick { align-self: stretch; text-align: center; position: relative; }
+/* The real file input is invisible but still tappable and focusable. */
+.import-pick input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.import-prompt {
+  padding: 16px var(--screen-pad);
+  border-bottom: 1px solid var(--rule);
+  font-size: 11px;
+  color: var(--ink2);
+  text-align: center;
+}
+.import-prompt[hidden] { display: none; }
+.import-prompt button { margin-top: 10px; }
