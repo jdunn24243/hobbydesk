@@ -36,6 +36,20 @@ export function pushScreen(id) {
   document.dispatchEvent(new CustomEvent('screen:push', { detail: id }));
 }
 
+// A screen to open once we're back on the dashboard.
+let pendingPush = null;
+
+/**
+ * Open a screen straight from the dashboard. On a computer the dashboard's
+ * sidebar stays clickable while another screen is open, so close that first.
+ */
+function openFromHome(id) {
+  if (stack.length === 0) return pushScreen(id);
+  if (stack.length === 1 && stack[0] === id) return;
+  pendingPush = id;
+  history.go(-stack.length);
+}
+
 /** Go back one screen (same as the back button). */
 export function goBack() {
   if (stack.length === 0) return; // never navigate away from the app
@@ -54,7 +68,8 @@ export function initNav() {
   history.replaceState({ depth: 0 }, '');
 
   document.querySelectorAll('[data-push]').forEach((el) => {
-    el.addEventListener('click', () => pushScreen(el.dataset.push));
+    const open = el.closest('#screen-dashboard') ? openFromHome : pushScreen;
+    el.addEventListener('click', () => open(el.dataset.push));
   });
 
   document.querySelectorAll('[data-back]').forEach((el) => {
@@ -68,6 +83,11 @@ export function initNav() {
     if (depth < stack.length) {
       stack.length = depth;
       applyStack();
+    }
+    if (pendingPush && stack.length === 0) {
+      const id = pendingPush;
+      pendingPush = null;
+      pushScreen(id);
     }
   });
 }

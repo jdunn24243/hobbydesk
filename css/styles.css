@@ -907,3 +907,99 @@ textarea.field-input { resize: none; line-height: 1.5; }
 .import-body > * { flex-shrink: 0; }
 
 .field-hint { display: block; margin-top: 6px; font-size: 11px; color: var(--ink3); }
+
+/* ============================================================
+   COMPUTER LAYOUT
+   A wide window AND a mouse. Phones and tablets never match,
+   whether opened from the home screen or in a browser.
+   ============================================================ */
+.panel-title { display: none; }
+
+@media (min-width: 1000px) and (hover: hover) and (pointer: fine) {
+  .app { max-width: none; }
+
+  /* Dashboard: sidebar, then the three tabs side by side. */
+  #screen-dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    padding-left: 240px;
+  }
+  /* Nothing slides aside; that would push a screen over the sidebar. */
+  #screen-dashboard.is-pushed,
+  #screen-search.is-active.is-pushed,
+  #screen-card.is-active.is-pushed { transform: none; }
+  .dash-error { grid-area: 1 / 1 / 2 / -1; }
+  .dash-tabs { display: none; }
+  .dash-panel,
+  .dash-panel[hidden] {
+    display: flex;
+    flex-direction: column;
+    grid-row: 2;
+    border-right: 1px solid var(--rule2);
+  }
+  .panel-title {
+    display: block;
+    padding: 14px var(--screen-pad);
+    background: var(--bg2);
+    border-bottom: 1.5px solid var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .dash-panel .pnl-hero { flex-direction: column; align-items: flex-start; gap: 8px; min-height: 116px; }
+  .dash-panel .pnl-number { font-size: 36px; }
+  .dash-panel :is(.pnl-label, .stat-cell-label, .inv-item-label, .section-bar-label, .section-bar-count) { font-size: 10px; }
+
+  /* Sidebar */
+  .app-header,
+  .dashboard-footer {
+    position: absolute;
+    left: 0;
+    width: 240px;
+    background: var(--ink);
+    border: 0;
+  }
+  .app-header {
+    top: 0;
+    height: 112px;
+    padding: 28px 20px 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .app-name { color: var(--bg); }
+  .app-descriptor { color: var(--ink3); }
+  .dashboard-footer {
+    top: 112px;
+    bottom: 0;
+    padding: 12px 20px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  .footer-actions { order: -1; }
+  .footer-actions button { flex: none; padding-block: 14px; cursor: pointer; }
+  .footer-actions .btn-primary { background: var(--bg); color: var(--ink); }
+  .footer-actions .btn-secondary { background: transparent; color: var(--bg); border: 1px solid var(--ink2); }
+  .footer-imprint { margin: auto 0 0; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .footer-links { flex-direction: column-reverse; align-items: flex-start; gap: 14px; }
+  .dashboard-footer .link-btn { font-size: 11px; color: var(--rule2); }
+  .dashboard-footer .link-btn:hover { color: var(--bg); }
+  .footer-imprint-text { color: var(--ink3); font-size: 10px; }
+
+  /* Other screens open beside the sidebar, as a centered column. */
+  #screen-add-card,
+  #screen-import,
+  #screen-search,
+  #screen-card,
+  #screen-edit,
+  #screen-grading {
+    left: 240px;
+    padding-inline: max(0px, calc((100% - 640px) / 2));
+  }
+  /* Closed screens would otherwise peek out under the sidebar. */
+  .screen-stack > .screen:not(#screen-dashboard, #screen-login, .is-active) { visibility: hidden; }
+
+  #screen-login { padding-inline: calc(50% - 240px); }
+}
