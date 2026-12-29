@@ -14,11 +14,27 @@ const SLIDE_SCREENS = [
   'screen-grading',
 ];
 
+// Screens that grow out of the button that opened them, over a dashboard that
+// stays put. The rest slide in from the side.
+const GROW_SCREENS = ['screen-add-card', 'screen-search'];
+
+// Remember where the button sits, so the screen can expand from it and shrink
+// back into it. Read at tap time, before anything has moved.
+function setGrowOrigin(id, button) {
+  const screen = document.getElementById(id);
+  const from = button.getBoundingClientRect();
+  const to = screen.parentElement.getBoundingClientRect();
+  screen.style.setProperty('--from-top', `${from.top - to.top}px`);
+  screen.style.setProperty('--from-right', `${to.right - from.right}px`);
+  screen.style.setProperty('--from-bottom', `${to.bottom - from.bottom}px`);
+  screen.style.setProperty('--from-left', `${from.left - to.left}px`);
+}
+
 // Derive every screen's classes from the stack so they can never disagree.
 function applyStack() {
   document
     .getElementById('screen-dashboard')
-    .classList.toggle('is-pushed', stack.length > 0);
+    .classList.toggle('is-pushed', stack.length > 0 && !GROW_SCREENS.includes(stack[0]));
 
   for (const id of SLIDE_SCREENS) {
     const index = stack.indexOf(id);
@@ -69,7 +85,11 @@ export function initNav() {
 
   document.querySelectorAll('[data-push]').forEach((el) => {
     const open = el.closest('#screen-dashboard') ? openFromHome : pushScreen;
-    el.addEventListener('click', () => open(el.dataset.push));
+    el.addEventListener('click', () => {
+      const id = el.dataset.push;
+      if (GROW_SCREENS.includes(id)) setGrowOrigin(id, el);
+      open(id);
+    });
   });
 
   document.querySelectorAll('[data-back]').forEach((el) => {

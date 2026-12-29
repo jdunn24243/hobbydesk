@@ -129,6 +129,39 @@ html, body {
   transform: translateX(-30%);
 }
 
+/* Add card and Sell / Edit grow out of their button instead of sliding.
+   js/nav.js sets the --from-* insets to where that button sits. */
+#screen-add-card,
+#screen-search {
+  transform: none;
+  visibility: hidden;
+  opacity: 0;
+  clip-path: inset(var(--from-top, 100%) var(--from-right, 0px) var(--from-bottom, 0px) var(--from-left, 0px) round var(--radius));
+  /* Closing: stay visible until the shrink has finished. */
+  transition:
+    clip-path 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.28s ease,
+    opacity 0.15s ease 0.15s,
+    visibility 0s 0.3s;
+}
+#screen-add-card.is-active,
+#screen-search.is-active {
+  visibility: visible;
+  opacity: 1;
+  clip-path: inset(0px 0px 0px 0px round 0px);
+  transition:
+    clip-path 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.28s ease,
+    opacity 0.1s ease,
+    visibility 0s;
+}
+
+/* A dashboard tab fades in and lifts when it's chosen. */
+.dash-panel { animation: fade-lift 0.22s ease-out; }
+@keyframes fade-lift {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
 /* ============================================================
    SHARED COMPONENTS
    ============================================================ */
@@ -1002,4 +1035,17 @@ textarea.field-input { resize: none; line-height: 1.5; }
   .screen-stack > .screen:not(#screen-dashboard, #screen-login, .is-active) { visibility: hidden; }
 
   #screen-login { padding-inline: calc(50% - 240px); }
+
+  /* Across a big window, growing from a sidebar button is too much. */
+  #screen-add-card,
+  #screen-search,
+  #screen-add-card.is-active,
+  #screen-search.is-active { clip-path: none; }
+  .dash-panel { animation: none; }
+}
+
+/* People who ask their device for less motion get none. */
+@media (prefers-reduced-motion: reduce) {
+  #screen-add-card, #screen-search, .screen { transition: none !important; }
+  .dash-panel { animation: none; }
 }
