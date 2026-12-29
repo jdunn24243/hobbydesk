@@ -905,3 +905,5 @@ textarea.field-input { resize: none; line-height: 1.5; }
 .import-sample { font-size: 10px; color: var(--ink3); overflow-wrap: anywhere; }
 /* Children keep their height so the screen scrolls instead of squashing. */
 .import-body > * { flex-shrink: 0; }
+
+.field-hint { display: block; margin-top: 6px; font-size: 11px; color: var(--ink3); }

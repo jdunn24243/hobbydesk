@@ -15,7 +15,7 @@ const MODES = {
   signup: {
     title: 'Create account', email: true, password: 'new-password',
     passwordLabel: `Password (${MIN_PASSWORD}+ characters)`,
-    submit: 'Create account', busy: 'Creating…', links: ['signin'],
+    submit: 'Create account', busy: 'Creating…', links: ['signin'], accessKey: true,
   },
   forgot: {
     title: 'Reset password', email: true, password: null,
@@ -45,6 +45,7 @@ export function showMode(next, { note = '', error = '' } = {}) {
   $('auth-note').textContent = note;
   $('auth-note').hidden = !note;
   $('auth-fields').hidden = !view.email && !view.password;
+  $('auth-key-field').hidden = !view.accessKey;
   $('auth-email-field').hidden = !view.email;
   $('auth-password-field').hidden = !view.password;
   if (view.password) {
@@ -82,6 +83,7 @@ export function initAuthScreen(auth, onPasswordSaved) {
 
     const email = $('auth-email').value.trim();
     const password = $('auth-password').value;
+    const accessKey = $('auth-key').value.trim();
     const fail = (text) => { $('auth-error').textContent = text; };
     fail('');
 
@@ -90,6 +92,7 @@ export function initAuthScreen(auth, onPasswordSaved) {
     if (view.password === 'new-password' && password.length < MIN_PASSWORD) {
       return fail(`Use at least ${MIN_PASSWORD} characters.`);
     }
+    if (view.accessKey && !accessKey) return fail('Enter your access key.');
 
     const submittedMode = mode;
     $('auth-submit').disabled = true;
@@ -109,7 +112,7 @@ export function initAuthScreen(auth, onPasswordSaved) {
 
     const actions = {
       signin: () => auth.signIn(email, password, captcha),
-      signup: () => auth.signUp(email, password, captcha),
+      signup: () => auth.signUp(email, password, captcha, accessKey),
       forgot: () => auth.sendPasswordReset(email, captcha),
       newPassword: () => auth.updatePassword(password),
     };
