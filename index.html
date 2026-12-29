@@ -36,6 +36,7 @@
     js/csv.js               the export file layout
     js/export.js            the Export link
     js/import.js            the Import screen
+    js/import-columns.js    matching a spreadsheet's columns
     js/import-rows.js       reading and checking an import file
     js/save-file.js         hands a generated file to the person
     js/util.js              dates, money parsing and formatting
@@ -54,7 +55,7 @@
   rel="stylesheet"
 >
 <!-- <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet"> -->
-<link rel="stylesheet" href="css/styles.css?v=af35b745">
+<link rel="stylesheet" href="css/styles.css?v=80d20ae8">
 </head>
 <body class="is-loading">
 
@@ -302,14 +303,16 @@
         <div style="width:40px"></div><!-- spacer for centering -->
       </div>
       <div class="card-form import-body">
-        <p class="import-line">Add many cards at once from a CSV file. Card Name and Cost are required; everything else is optional.</p>
+        <p class="import-line">Add many cards at once from a CSV file, including your own spreadsheet. Only card name and cost are required.</p>
         <button class="link-btn" id="import-template" type="button">Download template</button>
         <label class="btn-secondary import-pick">
           Choose CSV file
           <input type="file" id="import-file" accept=".csv,text/csv">
         </label>
         <div class="form-error" id="import-error" role="alert"></div>
+        <div id="import-map"></div>
         <div id="import-summary" aria-live="polite"></div>
+        <button class="link-btn" id="import-change" type="button" hidden>Change columns</button>
         <button class="link-btn" id="import-skipped" type="button" hidden>Download skipped rows</button>
         <label class="field-check" id="import-dupes-row" hidden>
           <input type="checkbox" id="import-dupes"> Import the matching rows too
@@ -608,8 +611,9 @@
     "./js/email-link.js": "./js/email-link.js?v=35890cb9",
     "./js/export.js": "./js/export.js?v=b18a7466",
     "./js/grading.js": "./js/grading.js?v=593aed60",
-    "./js/import-rows.js": "./js/import-rows.js?v=b14a2729",
-    "./js/import.js": "./js/import.js?v=22706693",
+    "./js/import-columns.js": "./js/import-columns.js?v=6459c757",
+    "./js/import-rows.js": "./js/import-rows.js?v=4d55d52b",
+    "./js/import.js": "./js/import.js?v=a26c366e",
     "./js/location-picker.js": "./js/location-picker.js?v=465aebc6",
     "./js/metrics.js": "./js/metrics.js?v=98c3006d",
     "./js/nav.js": "./js/nav.js?v=45649df5",
